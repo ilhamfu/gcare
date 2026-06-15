@@ -1,0 +1,1 @@
+export { EducationIcon } from './education'

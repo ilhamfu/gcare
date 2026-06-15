@@ -1,0 +1,15 @@
+{
+  "extends": ["//"],
+  "tasks": {
+    "build": {
+      "cache": false,
+      "dependsOn": ["^build"]
+    },
+    "db-push": {
+      "cache": false
+    },
+    "db-studio": {
+      "cache": false
+    }
+  }
+}

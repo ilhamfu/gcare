@@ -1,0 +1,43 @@
+import { withForm } from "@/form";
+import { Field, FieldError, FieldLabel } from "@repo/ui/components/fieldset";
+import { educationTemplateFormOption } from "./base";
+import { SelectableModal } from "@repo/ui/components/input/selectable-modal";
+
+const METODE_EDUKASI = [
+  { value: "verbal", label: "Verbal" },
+  { value: "written", label: "Tertulis" },
+  { value: "demonstration", label: "Demonstrasi" },
+];
+export const MethodField = withForm({
+  ...educationTemplateFormOption,
+  props: {
+    className: undefined,
+  } as {
+    className?: string;
+  },
+  render: ({ form: appForm, className }) => {
+    return (
+      <appForm.Field name="method">
+        {(field) => {
+          const isInvalid =
+            field.state.meta.isTouched && !field.state.meta.isValid;
+          return (
+            <Field className={className}>
+              <FieldLabel htmlFor={field.name}>Metode Edukasi</FieldLabel>
+              <SelectableModal
+                items={METODE_EDUKASI}
+                placeholder="Pilih Metode"
+                variant="sm"
+                value={field.state.value}
+                onValueChange={({ value, other }) => {
+                  field.handleChange({ value, other });
+                }}
+              ></SelectableModal>
+              {isInvalid && <FieldError errors={field.state.meta.errors} />}
+            </Field>
+          );
+        }}
+      </appForm.Field>
+    );
+  },
+});

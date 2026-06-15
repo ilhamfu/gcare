@@ -1,0 +1,38 @@
+import {
+  DummyDriver,
+  InferResult,
+  Kysely,
+  MysqlAdapter,
+  MysqlIntrospector,
+  MysqlQueryCompiler,
+} from "kysely";
+import { Database } from "./types.js";
+
+const dummyDb = new Kysely<Database>({
+  dialect: {
+    createAdapter: () => new MysqlAdapter(),
+    createDriver: () => new DummyDriver(),
+    createIntrospector: (db) => new MysqlIntrospector(db),
+    createQueryCompiler: () => new MysqlQueryCompiler(),
+  },
+});
+
+export const GetRegPeriksaByNoRawatQuery = dummyDb
+  .selectFrom("reg_periksa as rp")
+  .innerJoin("dokter as d", "d.kd_dokter", "rp.kd_dokter")
+  .innerJoin("poliklinik as p", "p.kd_poli", "rp.kd_poli")
+  .innerJoin("pasien as pas", "pas.no_rkm_medis", "rp.no_rkm_medis")
+  .select([
+    "rp.no_rawat",
+    "rp.no_rkm_medis",
+    "pas.nm_pasien",
+    "pas.jk",
+    "d.nm_dokter",
+    "d.kd_dokter",
+    "p.kd_poli",
+    "p.nm_poli",
+  ]);
+
+export type GetRegPeriksaByNoRawatResult = InferResult<
+  typeof GetRegPeriksaByNoRawatQuery
+>[number];
