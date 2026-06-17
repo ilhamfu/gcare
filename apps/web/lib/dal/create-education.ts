@@ -4,14 +4,14 @@ import { getRegPeriksaOrNotFound } from "./get-reg-periksa-or-not-found";
 import { assertInitialStudy } from "./assert-initial-study";
 import { SingleEducationFormRecipientOutput } from "@/schema/single-education";
 import { createEducationDto } from "@/db/dto/create-education";
-import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
 
 export const createEducation = async (
   encounter_code: string,
   data: SingleEducationFormRecipientOutput,
 ) => {
   const session = await getOrAssertAuth();
-  await getRegPeriksaOrNotFound(encounter_code);
+  const rp = await getRegPeriksaOrNotFound(encounter_code);
   await assertInitialStudy(encounter_code);
 
   const createdId = await createEducationDto(
@@ -19,6 +19,7 @@ export const createEducation = async (
     encounter_code,
     data,
   );
+  revalidatePath(`/edukasi/${rp.no_rawat}/data`);
 
   return { success: true, createdId };
 };

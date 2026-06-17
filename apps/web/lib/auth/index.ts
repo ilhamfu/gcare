@@ -23,8 +23,6 @@ import { signSessionId, unsignSessionId } from "./util";
 import { getSession } from "@/db/dto/get-session";
 import { UnauthenticatedError } from "./error";
 import { updateSessionUser } from "@/db/dto/update-session-user";
-import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
 
 export const getAuthConfig = cache(async function () {
   return discovery(
@@ -72,9 +70,13 @@ export const getSessionCookie = cache(async function () {
   if (!session) return null;
   const auth_token = session.auth_token;
   if (!auth_token) return { ...session, user: null };
+  const refresh_token = auth_token.refresh_token;
+  if (!refresh_token) return { ...session, user: null };
 
   const result = await getAuthConfig().then((config) =>
-    tokenIntrospection(config, auth_token.access_token, {}),
+    tokenIntrospection(config, refresh_token, {
+      token_type_hint: "refresh_token",
+    }),
   );
 
   return { ...session, user: result.active ? session.user : null };

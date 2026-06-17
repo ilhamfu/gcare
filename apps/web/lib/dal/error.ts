@@ -17,7 +17,7 @@ export class InitialStudyNotFoundError extends RedirectableError {
   }
 
   get redirect_to() {
-    return `/${this.encounter_code}/edukasi/kajian-awal/new`;
+    return `/edukasi/${this.encounter_code}/kajian-awal/new`;
   }
 }
 
@@ -29,7 +29,7 @@ export class InitialStudyAlreadExistsError extends RedirectableError {
   }
 
   get redirect_to() {
-    return `/${this.encounter_code}/edukasi/kajian-awal`;
+    return `/edukasi/${this.encounter_code}/kajian-awal`;
   }
 }
 
@@ -41,6 +41,6 @@ export class PreVerificationNotFound extends RedirectableError {
   }
 
   get redirect_to() {
-    return `/${this.encounter_code}/edukasi/data`;
+    return `/edukasi/${this.encounter_code}/data`;
   }
 }

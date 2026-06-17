@@ -1,13 +1,42 @@
 import "server-only";
 import { VerificationOutput } from "@/schema/verify-education";
 import { db } from "..";
-import { educationVerificationSchema, temporaryFileSchema } from "../schema";
-import { eq } from "drizzle-orm";
+import {
+  educationSchema,
+  educationVerificationSchema,
+  temporaryFileSchema,
+} from "../schema";
+import { and, eq, inArray, isNull } from "drizzle-orm";
 
 export async function setEducationVerifiedDto(
   education: VerificationOutput,
   proof_url: string,
 ) {
+  const ids = await db
+    .select({ id: educationSchema.id })
+    .from(educationSchema)
+    .leftJoin(
+      educationVerificationSchema,
+      eq(educationVerificationSchema.education_id, educationSchema.id),
+    )
+    .where(
+      and(
+        isNull(educationVerificationSchema.education_id),
+        inArray(educationSchema.id, education.educationIds),
+      ),
+    )
+    .then((e) => e.map((i) => i.id));
+  const idSet = new Set(ids);
+
+  if (idSet.size !== education.educationIds.length) {
+    return {
+      success: false,
+      errors: {
+        educationIds: "Edukasi yang akan diverifikasi tidak valid",
+      },
+    };
+  }
+
   await db.transaction(async (tx) => {
     await tx.insert(educationVerificationSchema).values(
       education.educationIds.map((item) => ({
@@ -24,4 +53,6 @@ export async function setEducationVerifiedDto(
       .set({ consumed: true })
       .where(eq(temporaryFileSchema.id, education.proof));
   });
+
+  return { success: true };
 }

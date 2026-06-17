@@ -28,5 +28,5 @@ export const verifyEducations = async (education: VerificationInput) => {
     .use("fs")
     .getUrl(`verification/image/${parsedEducation.proof}.png`);
 
-  await setEducationVerifiedDto(parsedEducation, file_url);
+  return await setEducationVerifiedDto(parsedEducation, file_url);
 };

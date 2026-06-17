@@ -1,8 +1,10 @@
+import { BASE_URL } from "@/config";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function proxy(req: NextRequest) {
   const headers = req.headers;
-  headers.set("X-Current-Path", req.nextUrl.href);
+  const baseurl = new URL(req.nextUrl.pathname, BASE_URL);
+  headers.set("X-Current-Path", baseurl.href);
   return NextResponse.next({
     request: {
       headers,

@@ -27,6 +27,7 @@
   ],
   "dependencies": {
     "@base-ui/utils": "^0.2.7",
+    "@gcare": ".",
     "@tanstack/react-form": "^1.29.1",
     "@tanstack/react-form-nextjs": "^1.29.0",
     "zod": "^4.3.6"

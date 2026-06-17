@@ -5,7 +5,5 @@ import { refresh } from "next/cache";
 
 export async function deleteEducationTemplate(id: string) {
   await getOrAssertAuth();
-  await deleteEducationTemplateById(id);
-
-  return refresh();
+  return await deleteEducationTemplateById(id);
 }

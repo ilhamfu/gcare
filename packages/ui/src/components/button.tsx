@@ -60,7 +60,7 @@ export function Button({
       type="button"
       {...rest}
       className={twMerge(
-        "flex justify-center items-center gap-x-2 px-4 group hover:shadow-lg hover:disabled:shadow-none active:shadow-none transition-all border hover:cursor-pointer",
+        "flex justify-center items-center gap-x-2 px-4 group/button hover:shadow-lg hover:disabled:shadow-none disabled:cursor-default active:shadow-none transition-all border hover:cursor-pointer",
         variant_class[variant],
         size_class[size],
         className,
@@ -69,7 +69,7 @@ export function Button({
       {icon && (
         <div
           className={twMerge(
-            "stroke-current fill-current group-disabled:stroke-grey-400 group-disabled:fill-stroke-grey-400",
+            "stroke-current fill-current group-disabled/button:text-grey-400 group/button-disabled:fill-stroke-grey-400",
             icon_size_class[size],
           )}
         >
@@ -78,7 +78,7 @@ export function Button({
       )}
       <span
         className={twMerge(
-          "font-bold text-center text-inherit group-disabled:text-grey-400 empty:hidden",
+          "font-bold text-center text-inherit group-disabled/button:text-grey-400 empty:hidden",
           text_size_class[size],
         )}
       >
