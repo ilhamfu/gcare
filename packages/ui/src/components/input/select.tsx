@@ -14,6 +14,7 @@ type SelectProps = {
   prefix?: string;
   items?: { value: string; label: string }[];
   icon?: ReactNode;
+  nullable?: boolean;
 } & Omit<BaseSelect.Root.Props<string, false>, "children">;
 
 export const Select = ({
@@ -22,6 +23,7 @@ export const Select = ({
   items = [],
   icon,
   prefix,
+  nullable = false,
   ...rest
 }: SelectProps) => {
   return (
@@ -73,6 +75,27 @@ export const Select = ({
               before:absolute data-[side=none]:before:-top-full before:left-0 before:h-full before:w-full before:content-['']"
             />
             <BaseSelect.List className="relative py-1 scroll-py-6 overflow-y-auto max-h-(--available-height)">
+              {nullable && (
+                <BaseSelect.Item
+                  value={null}
+                  className="
+                  cursor-default grid grid-cols-[0.75rem_1fr] items-center 
+                  gap-2 py-2 pr-4 pl-2.5 text-sm leading-4
+                  outline-hidden select-none 
+                  group-data-[side=none]:pr-12 group-data-[side=none]:text-base group-data-[side=none]:leading-4 
+                  data-highlighted:relative data-highlighted:z-0 data-highlighted:before:absolute data-highlighted:before:inset-x-1 data-highlighted:before:inset-y-0 
+                  data-highlighted:before:z-[-1] data-highlighted:before:rounded-sm data-highlighted:before:bg-black/20 pointer-coarse:py-2.5 pointer-coarse:text-[0.925rem]"
+                >
+                  <BaseSelect.ItemIndicator className="col-start-1">
+                    <CheckIcon className="size-3" />
+                  </BaseSelect.ItemIndicator>
+                  <BaseSelect.ItemText
+                    className={cn("col-start-2", variant === "sm" && "text-xs")}
+                  >
+                    -
+                  </BaseSelect.ItemText>
+                </BaseSelect.Item>
+              )}
               {items.map(({ label, value }) => (
                 <BaseSelect.Item
                   key={label}

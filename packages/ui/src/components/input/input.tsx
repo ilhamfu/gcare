@@ -24,6 +24,7 @@ export const Input = ({
       postfix={postfix}
       prefix={prefix}
       variant={variant}
+      className={className}
     >
       <PrimitiveInput
         className={cn(

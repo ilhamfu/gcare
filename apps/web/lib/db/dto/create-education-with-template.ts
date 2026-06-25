@@ -17,7 +17,7 @@ export async function createEducationWithTemplateDto(
 
   const templateSets = new Set(templates.map((e) => e.id));
 
-  if (templateSets.size! == template_ids.length) {
+  if (templateSets.size !== template_ids.length) {
     return {
       success: false,
       message: "Template yang di gunakan tidak sesuai",

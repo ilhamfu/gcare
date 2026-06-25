@@ -26,16 +26,20 @@ export type InputContainerProps = {
   postfix?: ReactNode;
   icon?: ReactNode;
   prefix?: ReactNode;
+  className?: string;
 };
 
 export function InputContainer({
   children,
+  className,
   variant = "md",
   prefix,
   icon,
 }: InputContainerProps) {
   return (
-    <label className={cn(input_class_base, input_variant_class[variant])}>
+    <label
+      className={cn(input_class_base, input_variant_class[variant], className)}
+    >
       {icon && !prefix && (
         <div className={icon_variant_class[variant]}>{icon}</div>
       )}

@@ -9,6 +9,7 @@ import {
 import { ReactNode } from "react";
 import { Input } from "./input";
 import { CheckboxGroup, CheckboxWithLabel } from "./checkbox";
+import { Button } from "../button";
 
 type SelectableModalProps = {
   variant?: "md" | "sm";
@@ -71,7 +72,14 @@ export function CheckboxModal({
         <Dialog.Backdrop className="fixed inset-0 min-h-dvh bg-black opacity-20 transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0 dark:opacity-50 supports-[-webkit-touch-callout:none]:absolute" />
         <Dialog.Popup className="fixed top-1/2 left-1/2 -mt-8 flex -translate-x-1/2 -translate-y-1/2 flex-col gap-4 p-4 rounded-lg bg-white border border-white shadow-[0.25rem_0.25rem_0] shadow-black/12 transition-[scale,opacity] duration-100 ease-out data-ending-style:scale-[0.98] data-ending-style:opacity-0 data-starting-style:scale-[0.98] data-starting-style:opacity-0 w-11/12 xl:max-w-max">
           <div className="flex flex-col gap-1">
-            <Dialog.Title className="text-base font-bold">{title}</Dialog.Title>
+            <div className="flex justify-between items-center">
+              <Dialog.Title className="text-base font-bold">
+                {title}
+              </Dialog.Title>
+              <Dialog.Close render={<Button variant="text" size="sm" />}>
+                OK
+              </Dialog.Close>
+            </div>
             <CheckboxGroup
               className="grid grid-cols-3 gap-x-6 gap-y-2"
               value={value.selected}

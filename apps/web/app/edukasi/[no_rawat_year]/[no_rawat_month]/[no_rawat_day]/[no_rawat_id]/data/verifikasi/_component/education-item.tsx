@@ -1,9 +1,9 @@
 "use client";
 import dayjs from "dayjs";
-import { EducationItemType } from "../../_util/type";
-import { MAPPING_RECIPIENT, MAPPING_TOPIC } from "../../../_util/mapping";
-import { useRegPeriksa } from "../../../layout.client";
+import { MAPPING_RECIPIENT, MAPPING_TOPIC } from "#/edukasi/_util/mapping";
 import { Checkbox } from "@repo/ui";
+import { EducationItemType } from "../../../(main)/data/_util/type";
+import { useRegPeriksa } from "../../../layout.client";
 
 export default function EducationItem({
   education,

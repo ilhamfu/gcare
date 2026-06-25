@@ -1,9 +1,9 @@
-"use client";
 export { Button, type ButtonProps } from "./components/button";
 export { ButtonLink, type ButtonLinkProps } from "./components/button-link";
 export { DetailCard, type DetailCardProps } from "./components/detail-card";
 export { DateInput, type DateInputProps } from "./components/input/date";
 export { Input, type InputProps } from "./components/input/input";
+
 export {
   Checkbox,
   CheckboxWithLabel,

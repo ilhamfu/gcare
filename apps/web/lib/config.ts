@@ -7,11 +7,11 @@ export const APP_SECRET =
 export const BASE_URL = process.env.BASE_URL ?? "http://localhost:3000";
 
 export const KEYCLOAK_REALMS =
-  process.env.KEYCLOAK_REALMS ?? "https://auth.rsugmc.com/realms/gcare";
+  process.env.KEYCLOAK_REALMS ?? "https://auth.rsugmc.com/realms/gcare_dev";
 export const KEYCLOAK_CLIENT_ID =
   process.env.KEYCLOAK_CLIENT_ID ?? "gcare-education";
 export const KEYCLOAK_SECRET =
-  process.env.KEYCLOAK_SECRET ?? "UEwCOE2KDjSmQdUtUz3Bvz0cELwDTAPQ";
+  process.env.KEYCLOAK_SECRET ?? "cQurJiruSQX5jnggBqcA6TROUVfDg3y1";
 
 export const KEYCLOACK_REDIRECT_URL = `${BASE_URL}/auth/callback`;
 

@@ -5,10 +5,23 @@ import { encounterCodeFromParams, NoRawatParams } from "./_util";
 import { ReactNode } from "react";
 import { EducationSidebar } from "./_component/education-sidebar";
 
+export async function generateMetadata(props: {
+  params: Promise<NoRawatParams>;
+}) {
+  const param = await props.params;
+  const rp = await getRegPeriksaOrNotFound(encounterCodeFromParams(param));
+  return {
+    title: {
+      template: `%s | ${rp.nm_pasien} | GCare`,
+    },
+  };
+}
+
 export default async function EdukasiLayout({
   children,
   params: paramsPromise,
 }: {
+  title: ReactNode;
   children: ReactNode;
   params: Promise<NoRawatParams>;
 }) {

@@ -3,12 +3,15 @@ export type Database = {
   pasien: PasienSchema;
   dokter: DokterSchema;
   poliklinik: PoliSchema;
+  kamar_inap: KamarInapSchema;
+  kamar: KamarSchema;
+  bangsal: BangsalSchema;
 };
 
 export type RegPeriksaSchema = {
   no_reg: string;
   no_rawat: string;
-  tgl_registrasi: string;
+  tgl_registrasi: Date;
   jam_reg: string;
   kd_dokter: string;
   no_rkm_medis: string;
@@ -30,4 +33,29 @@ export type DokterSchema = {
 export type PoliSchema = {
   kd_poli: string;
   nm_poli: string | null;
+  status: string;
+};
+
+export type KamarInapSchema = {
+  no_rawat: string;
+  kd_kamar: string;
+  tgl_masuk: string;
+  jam_masuk: string;
+  tgl_keluar: string;
+  jam_keluar: string;
+};
+
+export type KamarSchema = {
+  kd_kamar: string;
+  kd_bangsal: string;
+  kelas: string;
+};
+export type BangsalSchema = {
+  kd_bangsal: string;
+  nm_bangsal: string;
+  status: string;
+};
+export type DpjpRanapSchema = {
+  no_rawat: string;
+  kd_dokter: string;
 };

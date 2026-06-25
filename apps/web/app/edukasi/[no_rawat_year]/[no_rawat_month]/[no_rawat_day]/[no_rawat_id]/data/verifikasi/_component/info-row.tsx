@@ -1,8 +1,8 @@
 "use client";
 import { DetailCard } from "@repo/ui";
-import { useRegPeriksa } from "../../../layout.client";
 import { SessionPayload } from "@/db/schema";
-import { MAPPING_RECIPIENT } from "../../../_util/mapping";
+import { MAPPING_RECIPIENT } from "#/edukasi/_util/mapping";
+import { useRegPeriksa } from "../../../layout.client";
 
 export default function VerificationPatientInfoRow({
   preVerify,
