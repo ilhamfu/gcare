@@ -21,3 +21,11 @@ export async function getUnverifiedEducationFromEncounterCode(
   await assertInitialStudy(encounter_code);
   return await getEducationsByEncounterCodeDto(encounter_code, verfied);
 }
+export async function getVerifiedEducationFromEncounterCode(
+  encounter_code: string,
+) {
+  await getOrAssertAuth();
+  await getRegPeriksaOrNotFound(encounter_code);
+  await assertInitialStudy(encounter_code);
+  return await getEducationsByEncounterCodeDto(encounter_code, true);
+}

@@ -7,7 +7,7 @@ import dayjs from "dayjs";
 import { type EducationItemType } from "../_util/type";
 import { Dialog } from "@repo/ui/components/dialog";
 import { CircleCheckIcon } from "@repo/ui/components/icons/circle-check";
-import { DialogPayload } from "./verification-modal";
+import { VerifyDialogPayload } from "./verification-modal";
 import { MAPPING_RECIPIENT, MAPPING_TOPIC } from "#/edukasi/_util/mapping";
 import { EyeIcon, TrashIcon } from "@repo/ui/components/icons";
 import { MenuIcon } from "@repo/ui/components/icons/menu";
@@ -19,7 +19,7 @@ export default function EducationItem({
   verifyHandler,
 }: {
   items: Promise<EducationItemType[]>;
-  verifyHandler: Dialog.Handle<DialogPayload>;
+  verifyHandler: Dialog.Handle<VerifyDialogPayload>;
 }) {
   const regPeriksa = useRegPeriksa();
   const confirmDialog = useConfirmDialog();

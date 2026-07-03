@@ -1,4 +1,4 @@
-import { BaseLayout } from "@/components/layout";
+import { BaseLayout } from "#/edukasi/_component/layout";
 import { ConfirmDialogProvider } from "@repo/ui/components/global/confirmation-dialog";
 import { Metadata } from "next";
 

@@ -17,7 +17,9 @@ export default function VerificationPatientInfoRow({
       : MAPPING_RECIPIENT[preVerify.signerRelation];
 
   const signerName =
-    preVerify.signerRelation !== "only-patient" ? preVerify.signerName : "";
+    preVerify.signerRelation !== "only-patient"
+      ? preVerify.signerName
+      : regPeriksa.nm_pasien || "";
   return (
     <div className="flex items-center gap-8">
       <DetailCard size="sm" label="No. Rawat">

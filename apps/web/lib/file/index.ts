@@ -2,6 +2,7 @@ import "server-only";
 import { DriveManager } from "flydrive";
 import { FSDriver } from "flydrive/drivers/fs";
 import { z } from "zod/v4";
+import { STORAGE_PATH } from "@/config";
 
 export const DriveConfigSchema = z
   .object({
@@ -29,7 +30,7 @@ const DRIVE_CONFIG = DriveConfigSchema.array().parse([
     id: "fs",
     type: "local",
     config: {
-      location: "file:///home/hp2k/Projects/rsugmc/gcare/apps/web/storages",
+      location: STORAGE_PATH,
     },
   },
 ]);
@@ -51,7 +52,7 @@ export const drive = new DriveManager({
               visibility: "public",
               urlBuilder: {
                 async generateURL(key) {
-                  return `http://localhost:3000/storages/${key}`;
+                  return `/storages/${key}`;
                 },
               },
             });

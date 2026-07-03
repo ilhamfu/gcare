@@ -9,6 +9,7 @@ import {
 } from "#/edukasi/_util/mapping";
 import dayjs from "dayjs";
 import { TrashIcon } from "@repo/ui/components/icons";
+import VerificationButton from "./_component/verify-button";
 
 export default async function EducationDetailPage({
   params: paramsPromise,
@@ -16,9 +17,10 @@ export default async function EducationDetailPage({
   params: Promise<NoRawatParams & { edukasi_id: string }>;
 }) {
   const params = await paramsPromise;
+  const encounterCode = encounterCodeFromParams(params);
 
   const data = await getEducationsByIdOrNotFound(
-    encounterCodeFromParams(params),
+    encounterCode,
     params.edukasi_id,
   );
 
@@ -135,6 +137,7 @@ export default async function EducationDetailPage({
           <Button size="sm" variant="outline-danger" icon={<TrashIcon />}>
             Hapus
           </Button>
+          <VerificationButton item={data} />
         </div>
       </footer>
     </>

@@ -23,6 +23,8 @@ export type PasienSchema = {
   no_rkm_medis: string;
   nm_pasien: string | null;
   jk: string | null;
+  tgl_lahir: string | null;
+  no_ktp: string | null;
 };
 
 export type DokterSchema = {

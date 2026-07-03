@@ -23,7 +23,7 @@ const SIGNATURE_TYPE = [
   { value: "signature", label: "Tanda Tangan" },
 ];
 
-export type DialogPayload = Pick<
+export type VerifyDialogPayload = Pick<
   EducationItemType,
   | "id"
   | "recipient_other_recipient"
@@ -33,7 +33,7 @@ export type DialogPayload = Pick<
 export default function VerificationModal({
   handle,
 }: {
-  handle: Dialog.Handle<DialogPayload>;
+  handle: Dialog.Handle<VerifyDialogPayload>;
 }) {
   return (
     <Dialog.Root handle={handle}>
@@ -70,7 +70,7 @@ export default function VerificationModal({
 function VerificationModalForm({
   defaultPayload,
 }: {
-  defaultPayload?: DialogPayload;
+  defaultPayload?: VerifyDialogPayload;
 }) {
   const router = useRouter();
   const regPeriksa = useRegPeriksa();
@@ -83,7 +83,10 @@ function VerificationModalForm({
       ? {
           verificationType: "camera",
           signerRelation: defaultPayload.recipient_recipient,
-          signerName: defaultPayload.recipient_recipient_name ?? "",
+          signerName:
+            defaultPayload.recipient_recipient === "only-patient"
+              ? regPeriksa.nm_pasien || ""
+              : (defaultPayload.recipient_recipient_name ?? ""),
           otherSignerRelation: defaultPayload.recipient_other_recipient ?? "",
         }
       : {
@@ -133,7 +136,12 @@ function VerificationModalForm({
                 name={field.name}
                 onValueChange={(e) => {
                   field.handleChange(e ?? "");
-                  if (e !== "other") {
+                  if (e === "only-patient") {
+                    field.form.setFieldValue(
+                      "signerName",
+                      regPeriksa.nm_pasien || "",
+                    );
+                  } else if (e !== "other") {
                     field.form.setFieldValue("otherSignerRelation", "");
                   } else {
                     field.form.setFieldMeta("otherSignerRelation", (e) => ({

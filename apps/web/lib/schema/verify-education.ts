@@ -1,4 +1,3 @@
-import { ALLOWED_ORIGINS } from "@/config";
 import { z } from "zod/v4";
 
 const VerificationProofSchema = z
@@ -6,15 +5,6 @@ const VerificationProofSchema = z
   .superRefine((args, ctz) => {
     const url = new URL(args);
 
-    if (!ALLOWED_ORIGINS.includes(url.origin)) {
-      ctz.addIssue({
-        code: "invalid_value",
-        message: "Link bukti tidak sesuai format",
-        values: ALLOWED_ORIGINS,
-        input: args,
-        origin: "string",
-      });
-    }
     if (!url.pathname.startsWith("/upload")) {
       ctz.addIssue({
         code: "invalid_value",

@@ -1,6 +1,6 @@
 import { getEducationsByIdOrNotFound } from "@/dal/get-educetion-by-id-or-not-found";
 import { encounterCodeFromParams, NoRawatParams } from "../../../../_util";
-import { BackButton } from "../../../data/[edukasi_id]/_component/back-button";
+import { BackButton } from "../../../_component/back-button";
 import { cn } from "@repo/ui/utils/cn";
 
 export default async function PageTitle({

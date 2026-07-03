@@ -7,11 +7,11 @@ import { unsignSessionId } from "@/auth/util";
 import { getSession } from "@/db/dto/get-session";
 import { db } from "@/db";
 import { temporaryFileSchema } from "@/db/schema/temporary-file";
-import { eq } from "drizzle-orm";
 
 export const tusServer = new Server({
   path: "/upload",
   datastore: new FileStore({ directory: "./storages/temp" }),
+  respectForwardedHeaders: true,
 
   async onUploadCreate(req, upload) {
     const cookieHeader = req.headers.get("cookie");

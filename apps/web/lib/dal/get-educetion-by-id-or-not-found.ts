@@ -9,7 +9,6 @@ import { cache } from "react";
 
 export const getEducationsByIdOrNotFound = cache(
   async (encounter_code: string, id: string) => {
-    console.log({ getEducation: "called" });
     await getOrAssertAuth();
     await getRegPeriksaOrNotFound(encounter_code);
     await assertInitialStudy(encounter_code);

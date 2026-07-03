@@ -1,4 +1,4 @@
-import { BackButton } from "../../../data/[edukasi_id]/_component/back-button";
+import { BackButton } from "../../../_component/back-button";
 
 export default function PageTitle() {
   return (

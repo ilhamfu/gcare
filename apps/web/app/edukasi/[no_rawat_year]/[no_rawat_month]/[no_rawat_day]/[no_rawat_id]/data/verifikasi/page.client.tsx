@@ -100,9 +100,8 @@ export function FirstStep({
 }
 
 export function SecondStep({
-  education,
   preVerify,
-  selected: [selected, setSelected],
+  selected: [selected],
   verify: [_, setVerify],
 }: {
   education: ReturnType<typeof getUnverifiedEducationFromEncounterCode>;
@@ -158,7 +157,6 @@ export function SecondStep({
 
     if (result.success)
       return router.replace(`/edukasi/${regPeriksa.no_rawat}/data`);
-    console.log(result.errors);
   }, [selected, image]);
   return (
     <>

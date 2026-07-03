@@ -25,6 +25,8 @@ export const GetRegPeriksaByNoRawatQuery = dummyDb
   .select([
     "rp.no_rawat",
     "rp.no_rkm_medis",
+    "pas.tgl_lahir",
+    "pas.no_ktp",
     "pas.nm_pasien",
     "pas.jk",
     "d.nm_dokter",

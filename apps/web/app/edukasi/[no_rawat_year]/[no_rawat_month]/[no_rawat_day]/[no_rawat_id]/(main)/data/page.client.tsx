@@ -7,7 +7,7 @@ import { EducationItemType } from "./_util/type";
 import { useState } from "react";
 import { Dialog } from "@repo/ui/components/dialog";
 import VerificationModal, {
-  DialogPayload,
+  VerifyDialogPayload,
 } from "./_component/verification-modal";
 import {
   AddDocumentIcon,
@@ -20,7 +20,7 @@ export default function EducationDataClientPage({
   data: Promise<EducationItemType[]>;
 }) {
   const [verificationModalHandler] = useState(() =>
-    Dialog.createHandle<DialogPayload>(),
+    Dialog.createHandle<VerifyDialogPayload>(),
   );
   const regPeriksa = useRegPeriksa();
   return (
